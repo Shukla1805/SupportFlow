@@ -1,8 +1,8 @@
+import { NavLink } from "react-router-dom";
 
 function Sidebar() {
   return (
     <aside className="sidebar">
-
       {/* Company branding */}
       <div className="brand">
         <div className="brand-icon">S</div>
@@ -27,33 +27,37 @@ function Sidebar() {
       <nav className="navigation">
         <span className="nav-label">MENU</span>
 
-        <a href="#" className="nav-item active">
+        {/* Dashboard navigation */}
+        <NavLink to="/dashboard" className="nav-item">
           <span>▦</span> Dashboard
-        </a>
+        </NavLink>
 
-        <a href="#" className="nav-item">
+        {/* Tickets navigation */}
+        <NavLink to="/tickets" className="nav-item">
           <span>▤</span> Tickets
-        </a>
+        </NavLink>
 
-        <a href="#" className="nav-item">
-          <span>♙</span> Customers
-        </a>
+        {/* Placeholder navigation */}
+        <NavLink to="/customers" className="nav-item">
+          <span>♙</span>Customers
+        </NavLink>
 
-        <a href="#" className="nav-item">
+        {/* Navigates to the Knowledge Base page */}
+        <NavLink to="/knowledge-base" className="nav-item">
           <span>▣</span> Knowledge Base
-        </a>
+        </NavLink>
 
-        <a href="#" className="nav-item">
+        {/* Navigates to the Analytics page */}
+        <NavLink to="/analytics" className="nav-item">
           <span>▥</span> Analytics
-        </a>
+        </NavLink>
 
-        <span className="nav-label settings-label">
-          PREFERENCES
-        </span>
+        <span className="nav-label settings-label">PREFERENCES</span>
 
-        <a href="#" className="nav-item">
+        {/* Navigates to the Settings page */}
+        <NavLink to="/settings" className="nav-item">
           <span>⚙</span> Settings
-        </a>
+        </NavLink>
       </nav>
 
       {/* Help section at the bottom */}
@@ -64,9 +68,8 @@ function Sidebar() {
           <a href="#">Get support →</a>
         </div>
       </div>
-
     </aside>
-  )
+  );
 }
 
-export default Sidebar
+export default Sidebar;
