@@ -1,7 +1,12 @@
+// Importing routing components from React Router
 import { Routes, Route, Navigate } from "react-router-dom";
+
 import "./App.css";
-import Sidebar from "./components/Sidebar";
-import Topbar from "./components/Topbar";
+
+// Importing the company layout
+import CompanyLayout from "./layouts/CompanyLayout";
+
+// Importing individual pages
 import Dashboard from "./components/Dashboard";
 import Tickets from "./pages/Tickets";
 import Customers from "./pages/Customers";
@@ -9,29 +14,35 @@ import KnowledgeBase from "./pages/KnowledgeBase";
 import Analytics from "./pages/Analytics";
 import Settings from "./pages/Settings";
 
+// Main application component
 function App() {
   return (
-    <div className="app-layout">
-      {/* Sidebar */}
-      <Sidebar />
+    // Defining application routes
+    <Routes>
+      {/* All company pages share the CompanyLayout */}
+      <Route element={<CompanyLayout />}>
+        {/* Dashboard page */}
+        <Route path="/dashboard" element={<Dashboard />} />
 
-      {/* Main content */}
-      <main className="main-content">
-        {/* Topbar */}
-        <Topbar />
+        {/* Tickets page */}
+        <Route path="/tickets" element={<Tickets />} />
 
-        <Routes>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/tickets" element={<Tickets />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/knowledge-base" element={<KnowledgeBase />} />
-          <Route path="/analytics" element={<Analytics />} />
-          <Route path="/settings" element={<Settings />} />
+        {/* Customers page */}
+        <Route path="/customers" element={<Customers />} />
 
-          <Route path="/" element={<Navigate to="/dashboard" replae />} />
-        </Routes>
-      </main>
-    </div>
+        {/* Knowledge Base page */}
+        <Route path="/knowledge-base" element={<KnowledgeBase />} />
+
+        {/* Analytics page */}
+        <Route path="/analytics" element={<Analytics />} />
+
+        {/* Settings page */}
+        <Route path="/settings" element={<Settings />} />
+      </Route>
+
+      {/* Redirect root URL to Dashboard */}
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+    </Routes>
   );
 }
 
