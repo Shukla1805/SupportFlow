@@ -13,7 +13,8 @@ import Customers from "./pages/Customers";
 import KnowledgeBase from "./pages/KnowledgeBase";
 import Analytics from "./pages/Analytics";
 import Settings from "./pages/Settings";
-
+import TicketDetails from "./pages/TicketDetails";
+import CustomerDetails from "./pages/CustomerDetails";
 // Main application component
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
 
         {/* Customers page */}
         <Route path="/customers" element={<Customers />} />
+        <Route path="/customers/:customerId" element={<CustomerDetails />} />
 
         {/* Knowledge Base page */}
         <Route path="/knowledge-base" element={<KnowledgeBase />} />
@@ -42,6 +44,8 @@ function App() {
 
       {/* Redirect root URL to Dashboard */}
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+      <Route path="/tickets/:ticketId" element={<TicketDetails />} />
     </Routes>
   );
 }
