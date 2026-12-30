@@ -15,6 +15,7 @@ import Analytics from "./pages/Analytics";
 import Settings from "./pages/Settings";
 import TicketDetails from "./pages/TicketDetails";
 import CustomerDetails from "./pages/CustomerDetails";
+import ArticleDetails from "./pages/ArticleDetails";
 // Main application component
 function App() {
   return (
@@ -34,6 +35,8 @@ function App() {
 
         {/* Knowledge Base page */}
         <Route path="/knowledge-base" element={<KnowledgeBase />} />
+        {/* Route for viewing an individual knowledge base article */}
+        <Route path="/knowledge-base/:articleId" element={<ArticleDetails />} />
 
         {/* Analytics page */}
         <Route path="/analytics" element={<Analytics />} />
