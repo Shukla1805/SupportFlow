@@ -900,3 +900,8 @@ td:first-child {
 .delete-button:hover {
   background-color: #b91c1c;
 }
+
+/* Use responsive layouts for Analytics sections */
+.dashboard-content .tickets-section .stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
